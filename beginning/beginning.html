@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>house rent</title>
+        <link rel="stylesheet" href="beginning.css">
+        <link rel="stylesheet" href="Available-house.css">
+        <link rel="stylesheet" href="registration.css">
+
+    </head>
+    <body>
+       <div class="container">
+        <div class="auth-boxes">
+             <div class="container1">
+           
+        </div>
+            <header>
+               
+            <nav class="navbar">
+              <img src="new-folder/image/HouseRentLogo .jpg" alt="houserentlogo">
+                <ul>
+                    <li><a href="beginning.html">Home</a></li>
+                    <li><a href="#">Houses</a></li>
+                    <li><a href="#">Upload House</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">contact</a></li>
+                    <li><a href="login.html" class="text" onclick="openLogin()">Login</a></li>
+                    <li><button><a href="register.html" class="register-button" onclick="registerUser()">register</a></button></li>
+                </ul>
+            </nav>
+           </header>
+           <div class="body">
+         <div class="body1">
+            <h1>Find Your perfect Home to rent</h1>
+            <p>search easy and rent the perfect house</p>
+         </div>
+         <div class="body2">
+            <input type="text" id="location" placeholder="location">
+            <input type="text" id="priceRange" placeholder="priceRange">
+            <input type="number" id="rooms" placeholder="rooms">
+            <button onclick="searchHouse()">search</button>
+         </div>
+         <div class="body3">
+            <h2>Available House</h2>
+            <div class="grid" id="houseList"></div>
+         </div>
+         
+       </div>
+       <footer>
+        <p>© 2026 HOUSERENT. All rights reserved.</p>
+        <div>
+            <a href="#">About</a>
+            <a href="#">Terms</a>
+            <a href="#">privacy</a>
+            <a href="#">contact</a>
+        </div>
+       </footer>
+       </div>
+       
+       
+       
+       <script>
+        const houses= [
+            {
+             image: "available-house/thumb-320x240-7ee08d59b4d4d4976636a76a99b03ae1.jpeg",
+             location: "kigali-remera", 
+             price: "200,000RWF",
+             phone: "0788795001",
+             rooms: "4"
+            },
+            {
+                image:"available-house/thumb-320x240-7fe5f04b7b378819511c796c00ff7dea.jpg",
+                location: "huye-ngoma",
+                price: "100,000RWF",
+                phone: "0788849001",
+                rooms: "3"
+            },
+            {
+                image:"available-house/thumb-320x240-8e899868ff2c05f94f11e5cb051e15c5.jpg",
+                location: "musanze-kinigi",
+                price: "200,000RWF",
+                phone: "0788889001",
+                rooms: "5"
+            }
+        ];
+        const list=document.getElementById("houseList");
+       houses.forEach(houses => {
+        list.innerHTML += `
+        <div class="card">
+            <img src="${houses.image}"/>
+            <div class="card-body">
+                <div class="location">📍${houses.location}</div>
+                <div class="price"> 💰 ${houses.price}</div>
+                <div class="rooms"> 🛏️ ${houses.rooms}</div>
+                <div class="phone"> 📞 ${houses.phone}</div>
+                <button onclick="viewDetails()">view All Details</button>
+                </div>
+            </div>
+            `;
+       })
+       function viewDetails() {
+        window.location.href = "available-house/house-details.html";
+       }
+       function searchHouse() {
+        const location = document.getElementById("location").value;
+        const price = document.getElementById("priceRange").value;
+        const rooms = document.getElementById("rooms").value;
+       alert(
+        "searching housesin: " + location +
+        "\nprice: " + price +
+        "\nrooms: " + rooms
+       );
+    }
+       </script>
+    </body>
+</html>
