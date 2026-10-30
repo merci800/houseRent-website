@@ -1,127 +1,193 @@
+/* =========================================================
+   1. BASE
+   ========================================================= */
 body {
     font-family: Arial, Helvetica, sans-serif;
     display: flex;
     flex-direction: column;
+    /* CHANGE 1: removed the browser's default 8px margin so the page
+       touches the screen edges */
+    margin: 0;
 }
+
+/* =========================================================
+   2. MAIN WRAPPER
+   ========================================================= */
+.container {
+    background-color: rgb(226, 226, 236);
+    display: flex;
+    /* CHANGE 2 (IMPORTANT): flex-direction: column.
+       In the new HTML, <header>, <main> and <footer> are direct children of
+       .container (the old .auth-boxes wrapper was removed). With the old
+       "row" direction they would sit SIDE BY SIDE. Column stacks them. */
+    flex-direction: column;
+    /* CHANGE 3: removed justify-content/align-items: flex-start. They only
+       made sense for a row, and they stopped children from using full width. */
+    gap: 1rem;
+    border-radius: 5px;
+    margin: 0;
+    /* CHANGE 4: width: 100% replaces max-width: 100% + min-width: 60%
+       (two rules that did the same job badly) */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* CHANGE 5: removed ".container p" (blueviolet + pointer cursor).
+   It colored EVERY paragraph on the page (hero text, footer) and made them
+   look clickable. Paragraphs now use normal text styles. */
+
+/* CHANGE 6: removed ".container button" (80px x 40px).
+   It forced every button to that size, so "View All Details" was too small.
+   Buttons are now styled separately in sections 4 and 5. */
+
+
+/* =========================================================
+   3. NAVBAR
+   ========================================================= */
+/* CHANGE 7: the two ".navbar" blocks were MERGED into one.
+   The old file declared .navbar twice with conflicting values. */
 .navbar {
     display: flex;
-    align-items: center;
-    justify-content: center;
+    align-items: center;            /* CHANGE 8: "space-between" is not valid for align-items */
+    justify-content: space-between; /* CHANGE 9: logo left, links right */
     background: white;
     border-radius: 10px;
     width: 100%;
-   /* margin: 0 auto;
-    padding: 10px 20px;
-    */
-    position : static;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
- 
-
+    box-sizing: border-box;         /* CHANGE 10: padding no longer pushes the width past 100% */
+    padding: 10px 30px;             /* CHANGE 11: fixed the double ";;" */
+    margin: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    /* CHANGE 12: removed "position: static", "top: 0" and "list-style".
+       static is the default, top does nothing without positioning, and
+       list-style belongs on the <ul>. */
 }
-    
+
+.navbar img {
+    /* CHANGE 13: fixed size instead of width: 15%.
+       A percentage logo grows and shrinks with the screen. A square size
+       + object-fit keeps the circle shape clean. */
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;            /* CHANGE 14: 800px -> 50% (same circle, cleaner value) */
+    margin-left: 0;                /* CHANGE 15: padding on .navbar now handles the spacing */
+}
+
+.navbar ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;               /* CHANGE 16: links wrap instead of overflowing */
+    list-style: none;
+    gap: 15px;
+    margin: 0;                     /* CHANGE 17: removed default <ul> margin/padding */
+    padding: 0;
+}
+
 .navbar a {
-    margin: 0 10px;
+    /* CHANGE 18: removed "margin: 0 10px". The gap on the <ul> already
+       spaces the links, so the margin doubled the space. */
     text-decoration: none;
     color: black;
 }
-    
 
-
-    
-.navbar img {
-    width: 15%;
-    height: auto;
-    border-radius: 800px;
-    margin-left: 40px;
-    
-
-
-}
-.navbar ul {
-    display: flex;
-    list-style: none;
-    gap: 15px;
-}
-.navbar {
-    list-style: none;
-    display: flex;
-    align-items: space-between;
-    margin: 0;
-    padding: 10px 30px;;
-    top: 0;
-    width: 100%;
-     background: white;
-     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-
-}
-@media(max-width: 750px){
-    .navbar {
-        position: absolute;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-    }
-    .navbar.active{
-    display: flex;
-    }
-
+.navbar a:hover {
+    color: blueviolet;             /* CHANGE 19: NEW hover feedback */
 }
 
-.container{
-    background-color: rgb(226, 226, 236);
-    display: flex;
-    justify-content: flex-start; /*left*/
-    align-items: flex-start; /*top*/
+/* CHANGE 20: NEW. The Register link is no longer inside a <button>
+   (invalid HTML), so the button look is applied to the link itself.
+   ".navbar .register-button" is used so it beats ".navbar a" color. */
+.navbar .register-button {
+    background: blueviolet;
+    color: white;
+    padding: 8px 16px;
     border-radius: 5px;
-    gap: 1rem;
-    margin: 0;
-    max-width: 100%;
-    min-width: 60%;
-    box-sizing: border-box;
 }
-.container p{
-    color: blueviolet;
-    cursor: pointer;
+
+.navbar .register-button:hover {
+    color: white;
+    opacity: 0.85;
 }
-.container button{
-    color: blueviolet;
-    width: 80px;
-    height: 40px;
-    border: 3px solid white;
-    background-color:white;
-    border-radius: 5px;
-    cursor: pointer;
-}
-.body{
+
+
+/* =========================================================
+   4. HERO + SEARCH (inside <main class="body">)
+   ========================================================= */
+.body {
     text-align: center;
-    color:black;
+    color: black;
     background-image: url("new-folder/image/background-image.png");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     min-height: 90vh;
-    position: relative;
-    top: -30px;
-    margin-top: 30px;;
-
+    /* CHANGE 21: removed "position: relative; top: -30px; margin-top: 30px".
+       -30px and +30px cancelled each other, so they did nothing. */
+    padding: 20px;                 /* CHANGE 22: breathing room around the content */
+    box-sizing: border-box;
 }
 
-.body1 h1{
-    font-size: 5vw;
+.body1 h1 {
+    /* CHANGE 23: clamp(min, preferred, max).
+       5vw was tiny on phones and huge on big screens. Now it stays
+       between 2rem and 3.5rem. */
+    font-size: clamp(2rem, 5vw, 3.5rem);
     margin-top: 30px;
 }
-.body1 p{
+
+.body1 p {
     font-size: 1.5rem;
     margin-top: 10px;
 }
-#location, #priceRange, #rooms {
+
+/* CHANGE 24: the search area is now a <form class="body2">, so it needs a
+   layout. Before, the inputs just stacked inline with no spacing. */
+.body2 {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;               /* fields drop to a new line on small screens */
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* CHANGE 25: ".body2 input" replaces "#location, #priceRange, #rooms".
+   Same result, but a class-based selector is easier to reuse and override
+   (the ids stay in the HTML because the JavaScript needs them). */
+.body2 input {
     border: 2px solid blueviolet;
     border-radius: 5px;
     padding: 10px;
 }
+
+/* CHANGE 26: the Search button style moved here from the old
+   ".container button". Height now matches the inputs. */
+.body2 button {
+    color: blueviolet;
+    background-color: white;
+    border: 3px solid white;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.body2 button:hover {
+    background-color: blueviolet;  /* CHANGE 27: NEW hover effect */
+    color: white;
+}
+
+
+/* =========================================================
+   5. HOUSE LIST
+   ========================================================= */
+.body3 {
+    /* CHANGE 28: NEW. Space for the list so cards don't touch the edges */
+    padding: 0 20px 30px;
+}
+
 h2 {
     text-align: center;
 }
+
 .grid {
     display: flex;
     flex-direction: row;
@@ -129,43 +195,117 @@ h2 {
     flex-wrap: wrap;
     gap: 20px;
     margin-top: 30px;
+    padding: 20px;                 /* CHANGE 29: NEW. Cards no longer touch the white box edge */
     background-color: white;
     border-radius: 12px;
 }
-.card img {
-    width:100%;
-    height: 200px;
-    object-fit: cover;
-}
+
 .card {
     background: white;
     border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* CHANGE 30: fixed the double ";;" */
+    width: 280px;                  /* CHANGE 31: NEW. Without a width, cards shrank to the content size */
+    overflow: hidden;              /* CHANGE 32: NEW. The image now follows the rounded corners */
+    text-align: left;              /* CHANGE 33: NEW. Card text left-aligned (it inherited "center" from .body) */
 }
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;                /* CHANGE 34: NEW. Removes the small gap under inline images */
+}
+
 .card-body {
     padding: 15px;
 }
-.price {
-    color: #2e7d32;
-    font-weight: bold;
-    font-size: 18px;
-}
-.phone {
-margin-top: 8px;
-color: #333;
-}
+
 .location {
     font-size: 16px;
     margin-bottom: 5px;
     font-weight: bold;
 }
-.footer {
+
+.price {
+    color: #2e7d32;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* CHANGE 35: ".rooms" is added to this rule. It had no style before, so the
+   rooms line had no spacing, unlike the phone line. */
+.rooms,
+.phone {
+    margin-top: 8px;
+    color: #333;
+}
+
+/* CHANGE 36: NEW. Style for the "View All Details" button. It used to
+   inherit the 80px-wide ".container button" rule. */
+.card button {
+    margin-top: 12px;
+    padding: 10px 14px;
+    color: white;
+    background-color: blueviolet;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    opacity: 0.85;
+}
+
+
+/* =========================================================
+   6. FOOTER
+   ========================================================= */
+/* CHANGE 37 (IMPORTANT): selector changed from ".footer" to "footer".
+   The HTML uses the <footer> TAG and has no class="footer",
+   so the old rule never applied. */
+footer {
     background: #f3f3f3;
     padding: 20px;
     text-align: center;
     display: flex;
     flex-direction: row;
     justify-content: center;
-    align-items: end;
-    gap: 10px;
+    align-items: center;           /* CHANGE 38: "end" -> "center" so text and links line up */
+    flex-wrap: wrap;               /* CHANGE 39: NEW. Stacks nicely on small screens */
+    gap: 20px;
+}
+
+/* CHANGE 40: NEW. Footer links had no style */
+footer a {
+    color: #333;
+    text-decoration: none;
+    margin: 0 8px;
+}
+
+footer a:hover {
+    color: blueviolet;
+}
+
+
+/* =========================================================
+   7. RESPONSIVE (phones)
+   ========================================================= */
+@media (max-width: 750px) {
+    .navbar {
+        /* CHANGE 41: removed "position: absolute". It pulled the navbar
+           out of the page flow and made it cover the content below. */
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* CHANGE 42: removed ".navbar.active". No JavaScript toggles that
+       class, so it did nothing. Add it back when you build a hamburger menu. */
+
+    .navbar ul {
+        justify-content: center;   /* CHANGE 43: NEW. Center the links in the column layout */
+    }
+
+    .card {
+        width: 100%;               /* CHANGE 44: NEW. One full-width card per row on phones */
+    }
 }

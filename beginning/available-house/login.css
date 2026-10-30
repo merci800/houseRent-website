@@ -1,0 +1,115 @@
+/* =========================================================
+   1. BASE
+   ========================================================= */
+/* CHANGE 1: box-sizing on everything, so padding and borders
+   never make inputs wider than their container */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: rgb(226, 226, 236); /* CHANGE 2: same background as the main page */
+    margin: 0;                            /* CHANGE 3: remove the default 8px margin */
+    min-height: 100vh;                    /* CHANGE 4: full screen height so centering works */
+
+    /* CHANGE 5: flex column + center places the title, form and links
+       in the middle of the screen, one under the other */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* =========================================================
+   2. TITLE
+   ========================================================= */
+h2 {
+    color: blueviolet;      /* CHANGE 6: matches the brand color */
+    font-size: 2rem;
+    margin: 0 0 20px;       /* CHANGE 7: space only below the title */
+}
+
+/* =========================================================
+   3. FORM (the white card)
+   ========================================================= */
+form {
+    background: white;
+    width: 100%;
+    max-width: 380px;       /* CHANGE 8: card never gets wider than 380px, but shrinks on phones */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* same shadow as the house cards */
+
+    /* CHANGE 9: flex column stacks the fields with equal spacing,
+       so no <br> or margins are needed on each input */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* =========================================================
+   4. INPUTS
+   ========================================================= */
+input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border: 2px solid blueviolet; /* CHANGE 10: same border as the search inputs */
+    border-radius: 5px;
+    outline: none;
+}
+
+/* CHANGE 11: NEW focus effect, so the user sees which field is active */
+input:focus {
+    box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.25);
+}
+
+/* =========================================================
+   5. BUTTON
+   ========================================================= */
+button {
+    padding: 12px;
+    font-size: 1rem;
+    color: white;
+    background-color: blueviolet;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* CHANGE 12: NEW hover effect */
+button:hover {
+    opacity: 0.85;
+}
+
+/* =========================================================
+   6. LINKS
+   ========================================================= */
+p {
+    margin: 15px 0 0;       /* CHANGE 13: small space above each link */
+}
+
+a {
+    color: blueviolet;
+    text-decoration: none;
+}
+
+/* CHANGE 14: NEW underline on hover */
+a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   7. RESPONSIVE (phones)
+   ========================================================= */
+@media (max-width: 480px) {
+    form {
+        padding: 20px;      /* CHANGE 15: less padding on small screens */
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+}

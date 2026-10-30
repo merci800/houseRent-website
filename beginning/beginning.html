@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
+        <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>house rent</title>
+
+        <title>House Rent</title>
+
         <link rel="stylesheet" href="beginning.css">
         <link rel="stylesheet" href="Available-house.css">
         <link rel="stylesheet" href="registration.css">
@@ -10,15 +13,12 @@
     </head>
     <body>
        <div class="container">
-        <div class="auth-boxes">
-             <div class="container1">
-           
-        </div>
+             
             <header>
-               
-            <nav class="navbar">
-              <img src="new-folder/image/HouseRentLogo .jpg" alt="houserentlogo">
-                <ul>
+               <nav class="navbar" aria-label="Main navigation">
+                  <img src="new-folder/image/HouseRentLogo .jpg" alt="houserentlogo">
+
+                  <ul>
                     <li><a href="beginning.html">Home</a></li>
                     <li><a href="#">Houses</a></li>
                     <li><a href="#">Upload House</a></li>
@@ -27,25 +27,24 @@
                     <li><a href="login.html" class="text" onclick="openLogin()">Login</a></li>
                     <li><button><a href="register.html" class="register-button" onclick="registerUser()">register</a></button></li>
                 </ul>
-            </nav>
+               </nav>
            </header>
-           <div class="body">
-         <div class="body1">
+           <main class="body">
+         <section class="body1">
             <h1>Find Your perfect Home to rent</h1>
             <p>search easy and rent the perfect house</p>
-         </div>
-         <div class="body2">
+         </section>
+         <form class="body2" id="searchForm">
             <input type="text" id="location" placeholder="location">
             <input type="text" id="priceRange" placeholder="priceRange">
             <input type="number" id="rooms" placeholder="rooms">
             <button onclick="searchHouse()">search</button>
-         </div>
-         <div class="body3">
+         </form>
+         <section class="body3">
             <h2>Available House</h2>
             <div class="grid" id="houseList"></div>
-         </div>
-         
-       </div>
+         </section>
+       </main>
        <footer>
         <p>© 2026 HOUSERENT. All rights reserved.</p>
         <div>
@@ -83,34 +82,70 @@
                 rooms: "5"
             }
         ];
-        const list=document.getElementById("houseList");
-       houses.forEach(houses => {
-        list.innerHTML += `
-        <div class="card">
-            <img src="${houses.image}"/>
-            <div class="card-body">
-                <div class="location">📍${houses.location}</div>
-                <div class="price"> 💰 ${houses.price}</div>
-                <div class="rooms"> 🛏️ ${houses.rooms}</div>
-                <div class="phone"> 📞 ${houses.phone}</div>
-                <button onclick="viewDetails()">view All Details</button>
+
+    const list = document.getElementById("houseList");
+    const searchForm = document.getElementById("searchForm");
+
+      function renderHouses(items) {
+
+        // CHANGE 4: show a message when nothing matches
+        if (items.length === 0) {
+            list.innerHTML = "<p>No houses found.</p>";
+            return;
+        }
+
+        list.innerHTML = items.map(house => `
+            <div class="card">
+                <!-- CHANGE 7: added alt text; fixed the <img/> tag -->
+                <img src="${house.image}" alt="House in ${house.location}">
+                <div class="card-body">
+                    <div class="location">📍 ${house.location}</div>
+                    <!-- CHANGE 8: number formatted for display: 200000 -> "200,000 RWF" -->
+                    <div class="price">💰 ${house.price.toLocaleString()} RWF</div>
+                    <div class="rooms">🛏️ ${house.rooms}</div>
+                    <div class="phone">📞 ${house.phone}</div>
+                    <!-- CHANGE 9: type="button" + capitalized label -->
+                    <button type="button" onclick="viewDetails()">View All Details</button>
                 </div>
             </div>
-            `;
-       })
-       function viewDetails() {
-        window.location.href = "available-house/house-details.html";
-       }
-       function searchHouse() {
-        const location = document.getElementById("location").value;
-        const price = document.getElementById("priceRange").value;
-        const rooms = document.getElementById("rooms").value;
-       alert(
-        "searching housesin: " + location +
-        "\nprice: " + price +
-        "\nrooms: " + rooms
-       );
+        `).join("");
     }
+
+    // ---------- 4. ACTIONS ----------
+    // (unchanged) goes to the details page
+    function viewDetails() {
+        window.location.href = "available-house/house-details.html";
+    }
+
+    // CHANGE 10: search now FILTERS the houses instead of showing an alert().
+    // CHANGE 11: receives `event` so we can stop the form from reloading the page.
+    function searchHouse(event) {
+        event.preventDefault();
+
+        // CHANGE 12: values are cleaned and converted to the right type
+        const location = document.getElementById("location").value.trim().toLowerCase();
+        const maxPrice = Number(document.getElementById("priceRange").value); // empty -> 0
+        const minRooms = Number(document.getElementById("rooms").value);      // empty -> 0
+
+        // CHANGE 13: filter() keeps only houses that match ALL conditions
+        const results = houses.filter(house =>
+            house.location.toLowerCase().includes(location) && // empty text matches everything
+            (!maxPrice || house.price <= maxPrice) &&           // skip check if field is empty
+            (!minRooms || house.rooms >= minRooms)              // skip check if field is empty
+        );
+
+        renderHouses(results); // CHANGE 14: redraw the list with the results
+    }
+
+    // ---------- 5. EVENTS ----------
+    // CHANGE 15: the listener is attached in JS.
+    // This replaces onclick="searchHouse()" in the HTML and lets the Enter key work.
+    searchForm.addEventListener("submit", searchHouse);
+
+    // ---------- 6. START ----------
+    // CHANGE 16: show all houses when the page first loads
+    renderHouses(houses);
+
        </script>
     </body>
 </html>

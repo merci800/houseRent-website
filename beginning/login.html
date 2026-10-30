@@ -1,16 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <head>
-        <title>login</title>
+
+        <title>login-house rent</title>
+
         <link rel="stylesheet" href="available-house/login.css"
     </head>
     <body>
+
         <h2>Login</h2>
-        <form onsubmit="loginUser(event)">
-            <input type="email" id="logEmail" placeholder="Email" required>
-            <input type="password" id="logPassword" placeholder="password" required>
-            <button>Login</button>
-        </form>
+        <form id="loginForm">
+        <input type="email" id="logEmail" placeholder="Email"
+               aria-label="Email" autocomplete="email" required>
+
+        <input type="password" id="logPassword" placeholder="Password"
+               aria-label="Password" autocomplete="current-password" required>
+
+        <button type="submit">Login</button>
+    </form>
         <p><a href="register.html">create new account</a></p>
         <script src="available-house/login.js"></script>
     </body>
